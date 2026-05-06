@@ -1,0 +1,7 @@
+BM25 is a lexical retrieval algorithm used in information retrieval systems. It ranks documents based on keyword frequency and document statistics.
+
+Qdrant is a vector database designed for semantic similarity search. It stores embeddings and retrieves semantically related chunks efficiently.
+
+Hybrid retrieval combines lexical search and semantic vector search. This improves retrieval quality because exact keywords and semantic meaning are both considered.
+
+RAG systems combine retrieval systems with large language models. Retrieved chunks are injected into prompts so the model can answer grounded questions.

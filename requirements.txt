@@ -1,0 +1,5 @@
+rank-bm25
+langchain-text-splitters
+qdrant-client
+sentence-transformers
+nltk
