@@ -3,3 +3,6 @@ langchain-text-splitters
 qdrant-client
 sentence-transformers
 nltk
+pymupdf
+openai
+python-dotenv
