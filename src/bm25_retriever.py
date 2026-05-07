@@ -1,8 +1,10 @@
 import re
 from rank_bm25 import BM25Okapi
-from chunking import load_text_files, chunk_documents
 from nltk.corpus import stopwords
 import nltk
+from chunking import chunk_documents
+from loaders.text_loader import load_text_files
+from loaders.pdf_loader import load_pdf_files
 
 
 try:
@@ -42,6 +44,7 @@ class BM25Retriever:
         for chunk, score in ranked_results[:top_k]:
             results.append({
                 "source": chunk["source"],
+                "page": chunk.get("page"),
                 "chunk_id": chunk["chunk_id"],
                 "score": float(score),
                 "text": chunk["text"],
@@ -49,9 +52,11 @@ class BM25Retriever:
 
         return results
 
-## add lemmatazation later on
 if __name__ == "__main__":
-    docs = load_text_files()
+    text_docs = load_text_files()
+    pdf_docs = load_pdf_files()
+    docs = text_docs + pdf_docs
+
     chunks = chunk_documents(docs)
 
     retriever = BM25Retriever(chunks)
@@ -68,6 +73,7 @@ if __name__ == "__main__":
             print("=" * 80)
             print(
                 f"Source: {result['source']} | "
+                f"Page: {result.get('page')} | "
                 f"Chunk: {result['chunk_id']} | "
                 f"Score: {result['score']:.4f}"
             )
